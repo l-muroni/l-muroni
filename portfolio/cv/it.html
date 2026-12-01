@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luca Muroni — CV (Italiano)</title>
+  <title>Luca Muroni — Software Engineer | R&amp;D, Distributed Systems &amp; System Integration (Italiano)</title>
   <link rel="stylesheet" href="cv.css">
 </head>
 <body>
   <nav class="cv-toolbar" aria-label="Azioni CV">
     <a href="../index.html">← Portfolio</a>
     <a href="en.html">English</a>
-    <a class="btn-primary" href="luca-muroni-cv-it.pdf" download>Scarica PDF</a>
+    <a class="btn-primary" href="luca-muroni-cv-software-it.pdf" download>Scarica PDF</a>
     <button type="button" onclick="window.print()">Stampa / Salva PDF</button>
   </nav>
 
@@ -19,9 +19,9 @@
       <div class="cv-header-main">
         <div class="cv-header-text">
           <h1 class="cv-name">Luca Muroni</h1>
-          <p class="cv-role">Software Engineer | R&amp;D Full Stack</p>
+          <p class="cv-role">Software Engineer | R&amp;D, Distributed Systems &amp; System Integration</p>
           <p class="cv-contacts">
-            Via Patrioti 11, 43039 Salsomaggiore Terme (PR)<br>
+            Salsomaggiore Terme (PR)<br>
             <a href="mailto:muroniluca13@gmail.com">muroniluca13@gmail.com</a> ·
             <a href="tel:+393405777232">+39 340 5777232</a><br>
             GitHub: <a href="https://github.com/l-muroni">github.com/l-muroni</a> ·
@@ -34,7 +34,7 @@
 
     <section class="cv-section">
       <h2 class="cv-section-title">Profilo professionale</h2>
-      <p class="cv-profile">Software engineer in R&amp;D. Progetto applicazioni distribuite, le integro con sistemi esterni e le porto in produzione, con attenzione a rilascio, sicurezza applicativa e continuità operativa. Laureato in ingegneria informatica, elettronica e delle telecomunicazioni.</p>
+      <p class="cv-profile">In First Point progetto servizi distribuiti che collegano applicazioni aziendali, centralini e piattaforme cloud. Seguo il ciclo di sviluppo dai requisiti al rilascio, coordinando le scelte tecniche e la manutenzione in esercizio.</p>
     </section>
     <section class="cv-section">
       <h2 class="cv-section-title">Esperienza professionale</h2>
@@ -46,7 +46,7 @@
         </div>
         <p class="cv-entry-subtitle">First Point S.p.A., Fidenza</p>
         
-        <ul><li>Progettazione di architetture a microservizi, da PostgreSQL e TypeORM al frontend.</li><li>Sviluppo backend e frontend di applicazioni web, API e componenti applicativi.</li><li>Reverse proxy Nginx, certificati, instradamento e pubblicazione dei servizi.</li><li>Pipeline di auto-deploy, ambienti di staging e produzione, procedure di rilascio.</li><li>Worker asincroni, code di elaborazione e integrazioni con servizi esterni.</li><li>Integrazione con sistemi VoIP/PBX, webhook, servizi cloud e infrastrutture aziendali.</li><li>Logging applicativo, monitoraggio, alerting e tracciabilità degli eventi.</li><li>Controlli di sicurezza applicativa: validazione input, protezioni anti-injection e gestione sicura degli allegati.</li><li>Requisiti tecnici, valutazione delle soluzioni architetturali e coordinamento operativo della delivery.</li><li>Manutenzione correttiva ed evolutiva, con attenzione ad affidabilità, scalabilità e continuità.</li></ul>
+        <ul><li>Progetto microservizi e applicazioni web, dal modello dati PostgreSQL con TypeORM alle API REST e alle interfacce frontend.</li><li>Integro sistemi VoIP/PBX e servizi esterni tramite webhook e WebSocket. Per le elaborazioni asincrone uso worker e code con RabbitMQ o NATS JetStream.</li><li>Progetto servizi vocali che combinano trascrizione, modelli linguistici e sintesi vocale (STT, LLM e TTS).</li><li>Definisco autenticazione, autorizzazioni e controlli sugli input. Automatizzo i rilasci in container e uso log e metriche per diagnosticare guasti.</li></ul>
       </div>
       <div class="cv-entry">
         <div class="cv-entry-header">
@@ -55,7 +55,7 @@
         </div>
         <p class="cv-entry-subtitle">Techcab S.r.l., Parma</p>
         
-        <ul><li>Sistema di controllo accessi per il progetto Cobotech, basato su computer vision e RFID, con braccio robotico antropomorfo e telecamera stereoscopica.</li><li>Riconoscimento in tempo reale dei DPI (casco, pettorina, guanti, scarpe antinfortunistiche), con validazione tramite QR personale e controllo RFID ridondante.</li><li>Dataset di circa 4.000 immagini, ampliato a circa 10.000 campioni; classificatori binari indipendenti con transfer learning su EfficientNetB3.</li><li>Soglia di riconoscimento in produzione al 90%, con affidabilità tra l'86% e il 99% sui modelli di casco, pettorina e scarpe.</li><li>Area: engineering e progettazione (960 ore).</li></ul>
+        <ul><li>Acquisizione di immagini con telecamera stereoscopica e addestramento di reti EfficientNetB3 per riconoscere i dispositivi di protezione individuale.</li></ul>
       </div>
       <div class="cv-entry">
         <div class="cv-entry-header">
@@ -104,14 +104,9 @@
       <div class="cv-skills">
         
         <div class="cv-skill-row"><span class="cv-skill-label">Linguaggi</span><span class="cv-skill-value">TypeScript, JavaScript, Python, Java, C, C++</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">Backend</span><span class="cv-skill-value">Node.js, NestJS, REST API, WebSocket, Socket.io, RabbitMQ, TypeORM</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">Frontend</span><span class="cv-skill-value">SolidJS, Vite, HTML, CSS</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">Database</span><span class="cv-skill-value">PostgreSQL, TypeORM</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">DevOps &amp; infrastruttura</span><span class="cv-skill-value">Linux, Docker, Docker Compose, Nginx, Git, GitHub, Vault, autodeploy</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">Osservabilità</span><span class="cv-skill-value">Grafana, Loki, Fluent Bit, logging strutturato, health check</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">AI / ML</span><span class="cv-skill-value">TensorFlow, Keras, PyTorch, Scikit-learn, Pandas, NumPy, integrazione API AI</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">Integrazioni</span><span class="cv-skill-value">VoIP/PBX, webhook, IoT, system integration, sistemi distribuiti</span></div>
-        <div class="cv-skill-row"><span class="cv-skill-label">Metodologie</span><span class="cv-skill-value">Requisiti tecnici, valutazione architetturale, coordinamento delivery, sicurezza applicativa</span></div>
+        <div class="cv-skill-row"><span class="cv-skill-label">Sviluppo web</span><span class="cv-skill-value">Node.js, NestJS, SolidJS, Vite, HTML, CSS</span></div>
+        <div class="cv-skill-row"><span class="cv-skill-label">Esercizio</span><span class="cv-skill-value">Linux, Docker Compose, Nginx, GitHub, Grafana, Loki, Fluent Bit</span></div>
+        <div class="cv-skill-row"><span class="cv-skill-label">Computer vision</span><span class="cv-skill-value">TensorFlow, Keras, acquisizione immagini, transfer learning</span></div>
       </div>
     </section>
     <section class="cv-section">

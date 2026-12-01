@@ -1,0 +1,49 @@
+.hero.picker-heading {
+  min-height: auto;
+  padding-block: var(--space-2xl) var(--space-lg);
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: var(--space-lg);
+}
+
+.picker-grid .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-grid h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.picker-grid .card p {
+  flex: 1;
+  margin-bottom: var(--space-lg);
+}
+
+.picker-row, .picker-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.picker-row {
+  justify-content: space-between;
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--border);
+}
+
+.picker-row:last-child { padding-bottom: 0; }
+.picker-row span { font-family: var(--font-mono); }
+.picker-actions .btn { padding-inline: var(--space-md); }
+.picker-actions .btn-primary { background: var(--accent-hover); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 32rem) {
+  .picker-row { flex-direction: column; align-items: stretch; }
+  .picker-actions .btn { flex: 1; }
+}

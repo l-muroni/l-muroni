@@ -1,8 +1,8 @@
 # Luca Muroni
 
-**Software Engineer | R&D Full Stack**
+**Software Engineer | R&D, Distributed Systems & System Integration**
 
-Via Patrioti 11, 43039 Salsomaggiore Terme, Italy  
+Salsomaggiore Terme, Parma, Italy  
 muroniluca13@gmail.com · +39 340 5777232  
 GitHub: github.com/l-muroni · LinkedIn: linkedin.com/in/luca-muroni-612b9a1a8
 
@@ -10,7 +10,7 @@ GitHub: github.com/l-muroni · LinkedIn: linkedin.com/in/luca-muroni-612b9a1a8
 
 ## Professional profile
 
-Software engineer in R&D. I design distributed applications, integrate external systems, and take them to production with attention to release, application security, and operational reliability. Graduated in computer, electronic and telecommunications engineering.
+At First Point I design distributed services that connect business applications, phone systems and cloud platforms. I work from requirements through release, coordinate technical decisions and maintain services in production.
 
 ---
 
@@ -20,26 +20,16 @@ Software engineer in R&D. I design distributed applications, integrate external 
 
 *July 2024 – Present*
 
-- Design of microservice architectures, from PostgreSQL and TypeORM to the frontend.
-- Backend and frontend development of web applications, APIs, and application components.
-- Nginx reverse proxy, certificates, routing, and service publishing.
-- Autodeploy pipelines, staging and production environments, and release procedures.
-- Async workers, processing queues, and integrations with external services.
-- Integration with VoIP/PBX, webhooks, cloud services, and company infrastructure.
-- Application logging, monitoring, alerting, and event traceability.
-- Application security controls: input validation, injection protection, and safe attachment handling.
-- Technical requirements, architecture evaluation, and operational coordination of delivery.
-- Corrective and evolutionary maintenance, with attention to reliability, scalability, and continuity.
+- Design microservices and web applications, from PostgreSQL data models in TypeORM to REST APIs and frontend interfaces.
+- Connect VoIP/PBX platforms and external services through webhooks and WebSockets. Use workers with RabbitMQ or NATS JetStream for asynchronous processing.
+- Design speech services that combine transcription, language models and speech synthesis (STT, LLM and TTS).
+- Implement authentication, access controls and input validation. Automate container deployments and diagnose failures using logs and metrics.
 
 ### Computer Vision Engineer (Internship) — Techcab S.r.l., Parma, Italy
 
 *January 2021 – July 2021*
 
-- Access-control system for the Cobotech project, based on computer vision and RFID, with an anthropomorphic robot and a stereoscopic camera.
-- Real-time PPE recognition (helmet, high-visibility vest, gloves, safety shoes), with personal QR validation and a redundant RFID check.
-- Dataset of about 4,000 images, expanded to about 10,000 samples; independent binary classifiers with EfficientNetB3 transfer learning.
-- Production recognition threshold of 90%, with 86–99% reliability on helmet, vest, and shoe models.
-- Area: engineering and design (960 hours).
+- Captured images with a stereoscopic camera and trained EfficientNetB3 classifiers to recognize personal protective equipment.
 
 ### Industrial Electrician — ACMI S.p.A., Fornovo di Taro, Italy
 
@@ -78,21 +68,11 @@ I.I.S.S. A. Berenini, Fidenza, Italy
 
 **Languages:** TypeScript, JavaScript, Python, Java, C, C++
 
-**Backend:** Node.js, NestJS, REST API, WebSocket, Socket.io, RabbitMQ, TypeORM
+**Web development:** Node.js, NestJS, SolidJS, Vite, HTML, CSS
 
-**Frontend:** SolidJS, Vite, HTML, CSS
+**Operations:** Linux, Docker Compose, Nginx, GitHub, Grafana, Loki, Fluent Bit
 
-**Database:** PostgreSQL, TypeORM
-
-**DevOps & infrastructure:** Linux, Docker, Docker Compose, Nginx, Git, GitHub, Vault, autodeploy
-
-**Observability:** Grafana, Loki, Fluent Bit, structured logging, health checks
-
-**AI / ML:** TensorFlow, Keras, PyTorch, Scikit-learn, Pandas, NumPy, AI API integration
-
-**Integrations:** VoIP/PBX, webhooks, IoT, system integration, distributed systems
-
-**Practices:** Technical requirements, architecture evaluation, delivery coordination, application security
+**Computer vision:** TensorFlow, Keras, image acquisition, transfer learning
 
 ---
 

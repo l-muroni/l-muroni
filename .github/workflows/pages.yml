@@ -1,6 +1,8 @@
 name: Deploy portfolio to GitHub Pages
 
 on:
+  pull_request:
+    branches: [develop, main]
   push:
     branches:
       - main
@@ -13,22 +15,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -40,16 +37,30 @@ jobs:
 
       - name: Generate CV PDFs
         run: |
-          npm install puppeteer@24
-          npx puppeteer browsers install chrome
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
           node .github/scripts/generate-cv-pdfs.mjs
 
+      - name: Verify generated documents
+        run: |
+          sudo apt-get install -y poppler-utils
+          bash .github/scripts/check-cv.sh
+          git diff --exit-code -- portfolio/cv/*.html
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curricula
+          path: portfolio/cv/*.pdf
+          if-no-files-found: error
+
       - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: portfolio
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     needs: build
     permissions:

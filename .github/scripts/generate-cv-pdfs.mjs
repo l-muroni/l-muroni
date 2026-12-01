@@ -1,8 +1,9 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { copyFile, readFile } from 'node:fs/promises';
 import { dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import puppeteer from 'puppeteer';
+import { chromium } from 'playwright';
+import { variants } from './cv-variants.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const cvDir = join(__dirname, '../../portfolio/cv');
@@ -17,11 +18,6 @@ const MIME = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
 };
-
-const pages = [
-  { html: 'it.html', pdf: 'luca-muroni-cv-it.pdf' },
-  { html: 'en.html', pdf: 'luca-muroni-cv-en.pdf' },
-];
 
 function startServer(root) {
   return new Promise((resolve) => {
@@ -48,31 +44,32 @@ function startServer(root) {
 }
 
 const { server, port } = await startServer(portfolioDir);
-const browser = await puppeteer.launch({
+const browser = await chromium.launch({
   headless: true,
   args: ['--no-sandbox', '--disable-setuid-sandbox'],
-  ...(process.env.CI ? {} : { channel: 'chrome' }),
+  executablePath: process.env.CHROMIUM_PATH,
 });
 
 try {
-  for (const { html, pdf } of pages) {
+  for (const { html, pdf, legacy } of variants) {
     const page = await browser.newPage();
-    await page.setViewport({ width: 1200, height: 1600, deviceScaleFactor: 1 });
-    await page.emulateMediaType('print');
-    await page.goto(`http://127.0.0.1:${port}/cv/${html}`, { waitUntil: 'networkidle0' });
+    await page.setViewportSize({ width: 1200, height: 1600 });
+    await page.emulateMedia({ media: 'print' });
+    await page.goto(`http://127.0.0.1:${port}/cv/${html}`, { waitUntil: 'networkidle' });
     await page.pdf({
       path: join(cvDir, pdf),
       format: 'A4',
       printBackground: true,
       margin: { top: '20mm', bottom: '20mm', left: '18mm', right: '18mm' },
     });
+    if (legacy) await copyFile(join(cvDir, pdf), join(cvDir, legacy));
     await page.close();
     console.log(`Generated ${pdf}`);
   }
 
   const ogPage = await browser.newPage();
-  await ogPage.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-  await ogPage.goto(`file://${join(portfolioDir, 'og-image.html')}`, { waitUntil: 'networkidle0' });
+  await ogPage.setViewportSize({ width: 1200, height: 630 });
+  await ogPage.goto(`file://${join(portfolioDir, 'og-image.html')}`, { waitUntil: 'networkidle' });
   await ogPage.screenshot({
     path: join(portfolioDir, 'og-image.png'),
     type: 'png',

@@ -4,34 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
-const configs = [
-  {
-    md: 'cv/luca-muroni-cv.it.md',
-    html: 'portfolio/cv/it.html',
-    lang: 'it',
-    altLang: { href: 'en.html', label: 'English' },
-    portfolioHref: '../index.html',
-    portfolioLabel: '← Portfolio',
-    downloadLabel: 'Scarica PDF',
-    printLabel: 'Stampa / Salva PDF',
-    pdf: 'luca-muroni-cv-it.pdf',
-    toolbarAria: 'Azioni CV',
-    locationLine: 'Via Patrioti 11, 43039 Salsomaggiore Terme (PR)',
-  },
-  {
-    md: 'cv/luca-muroni-cv.en.md',
-    html: 'portfolio/cv/en.html',
-    lang: 'en',
-    altLang: { href: 'it.html', label: 'Italiano' },
-    portfolioHref: '../index.html',
-    portfolioLabel: '← Portfolio',
-    downloadLabel: 'Download PDF',
-    printLabel: 'Print / Save as PDF',
-    pdf: 'luca-muroni-cv-en.pdf',
-    toolbarAria: 'CV actions',
-    locationLine: 'Via Patrioti 11, 43039 Salsomaggiore Terme, Italy',
-  },
-];
+import { variants } from './cv-variants.mjs';
 
 function escapeHtml(value) {
   return value
@@ -215,7 +188,7 @@ function renderHtml(config, doc) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(doc.name)} — CV (${config.lang === 'it' ? 'Italiano' : 'English'})</title>
+  <title>${escapeHtml(doc.name)} — ${escapeHtml(doc.role)} (${config.lang === 'it' ? 'Italiano' : 'English'})</title>
   <link rel="stylesheet" href="cv.css">
 </head>
 <body>
@@ -233,7 +206,7 @@ function renderHtml(config, doc) {
           <h1 class="cv-name">${escapeHtml(doc.name)}</h1>
           <p class="cv-role">${escapeHtml(doc.role)}</p>
           <p class="cv-contacts">
-            ${escapeHtml(config.locationLine)}<br>
+            ${escapeHtml(doc.location)}<br>
             <a href="mailto:muroniluca13@gmail.com">muroniluca13@gmail.com</a> ·
             <a href="tel:+393405777232">+39 340 5777232</a><br>
             GitHub: <a href="https://github.com/l-muroni">github.com/l-muroni</a> ·
@@ -253,10 +226,12 @@ ${bodySections}
 `;
 }
 
-for (const config of configs) {
+for (const config of variants) {
   const md = await readFile(join(root, config.md), 'utf8');
   const doc = parseMarkdown(md);
+  doc.location = md.split(/\r?\n/)[4].trim();
+  if (!doc.name || !doc.role || !doc.location || doc.sections.length !== 6 || doc.sections.some(section => !section.blocks.length)) throw new Error(`Invalid CV: ${config.md}`);
   const html = renderHtml(config, doc);
-  await writeFile(join(root, config.html), html, 'utf8');
+  await writeFile(join(root, "portfolio/cv", config.html), html, 'utf8');
   console.log(`Synced ${config.html} from ${config.md}`);
 }

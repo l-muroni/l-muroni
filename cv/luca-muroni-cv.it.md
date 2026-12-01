@@ -1,8 +1,8 @@
 # Luca Muroni
 
-**Software Engineer | R&D Full Stack**
+**Software Engineer | R&D, Distributed Systems & System Integration**
 
-Via Patrioti 11, 43039 Salsomaggiore Terme (PR)  
+Salsomaggiore Terme (PR)  
 muroniluca13@gmail.com · +39 340 5777232  
 GitHub: github.com/l-muroni · LinkedIn: linkedin.com/in/luca-muroni-612b9a1a8
 
@@ -10,7 +10,7 @@ GitHub: github.com/l-muroni · LinkedIn: linkedin.com/in/luca-muroni-612b9a1a8
 
 ## Profilo professionale
 
-Software engineer in R&D. Progetto applicazioni distribuite, le integro con sistemi esterni e le porto in produzione, con attenzione a rilascio, sicurezza applicativa e continuità operativa. Laureato in ingegneria informatica, elettronica e delle telecomunicazioni.
+In First Point progetto servizi distribuiti che collegano applicazioni aziendali, centralini e piattaforme cloud. Seguo il ciclo di sviluppo dai requisiti al rilascio, coordinando le scelte tecniche e la manutenzione in esercizio.
 
 ---
 
@@ -20,26 +20,16 @@ Software engineer in R&D. Progetto applicazioni distribuite, le integro con sist
 
 *Luglio 2024 – Presente*
 
-- Progettazione di architetture a microservizi, da PostgreSQL e TypeORM al frontend.
-- Sviluppo backend e frontend di applicazioni web, API e componenti applicativi.
-- Reverse proxy Nginx, certificati, instradamento e pubblicazione dei servizi.
-- Pipeline di auto-deploy, ambienti di staging e produzione, procedure di rilascio.
-- Worker asincroni, code di elaborazione e integrazioni con servizi esterni.
-- Integrazione con sistemi VoIP/PBX, webhook, servizi cloud e infrastrutture aziendali.
-- Logging applicativo, monitoraggio, alerting e tracciabilità degli eventi.
-- Controlli di sicurezza applicativa: validazione input, protezioni anti-injection e gestione sicura degli allegati.
-- Requisiti tecnici, valutazione delle soluzioni architetturali e coordinamento operativo della delivery.
-- Manutenzione correttiva ed evolutiva, con attenzione ad affidabilità, scalabilità e continuità.
+- Progetto microservizi e applicazioni web, dal modello dati PostgreSQL con TypeORM alle API REST e alle interfacce frontend.
+- Integro sistemi VoIP/PBX e servizi esterni tramite webhook e WebSocket. Per le elaborazioni asincrone uso worker e code con RabbitMQ o NATS JetStream.
+- Progetto servizi vocali che combinano trascrizione, modelli linguistici e sintesi vocale (STT, LLM e TTS).
+- Definisco autenticazione, autorizzazioni e controlli sugli input. Automatizzo i rilasci in container e uso log e metriche per diagnosticare guasti.
 
 ### Computer Vision Engineer (Tirocinio) — Techcab S.r.l., Parma
 
 *Gennaio 2021 – Luglio 2021*
 
-- Sistema di controllo accessi per il progetto Cobotech, basato su computer vision e RFID, con braccio robotico antropomorfo e telecamera stereoscopica.
-- Riconoscimento in tempo reale dei DPI (casco, pettorina, guanti, scarpe antinfortunistiche), con validazione tramite QR personale e controllo RFID ridondante.
-- Dataset di circa 4.000 immagini, ampliato a circa 10.000 campioni; classificatori binari indipendenti con transfer learning su EfficientNetB3.
-- Soglia di riconoscimento in produzione al 90%, con affidabilità tra l'86% e il 99% sui modelli di casco, pettorina e scarpe.
-- Area: engineering e progettazione (960 ore).
+- Acquisizione di immagini con telecamera stereoscopica e addestramento di reti EfficientNetB3 per riconoscere i dispositivi di protezione individuale.
 
 ### Elettricista industriale, cablaggio e sensoristica — ACMI S.p.A., Fornovo di Taro (PR)
 
@@ -78,21 +68,11 @@ I.I.S.S. A. Berenini, Fidenza (PR)
 
 **Linguaggi:** TypeScript, JavaScript, Python, Java, C, C++
 
-**Backend:** Node.js, NestJS, REST API, WebSocket, Socket.io, RabbitMQ, TypeORM
+**Sviluppo web:** Node.js, NestJS, SolidJS, Vite, HTML, CSS
 
-**Frontend:** SolidJS, Vite, HTML, CSS
+**Esercizio:** Linux, Docker Compose, Nginx, GitHub, Grafana, Loki, Fluent Bit
 
-**Database:** PostgreSQL, TypeORM
-
-**DevOps & infrastruttura:** Linux, Docker, Docker Compose, Nginx, Git, GitHub, Vault, autodeploy
-
-**Osservabilità:** Grafana, Loki, Fluent Bit, logging strutturato, health check
-
-**AI / ML:** TensorFlow, Keras, PyTorch, Scikit-learn, Pandas, NumPy, integrazione API AI
-
-**Integrazioni:** VoIP/PBX, webhook, IoT, system integration, sistemi distribuiti
-
-**Metodologie:** Requisiti tecnici, valutazione architetturale, coordinamento delivery, sicurezza applicativa
+**Computer vision:** TensorFlow, Keras, acquisizione immagini, transfer learning
 
 ---
 

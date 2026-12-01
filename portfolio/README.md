@@ -31,7 +31,8 @@ After editing `cv/*.md`:
 
 ```bash
 node .github/scripts/sync-cv-from-md.mjs
-npm install puppeteer@24 --no-save
+npm install playwright@1.56.1 --no-save
+npx playwright install chromium
 node .github/scripts/generate-cv-pdfs.mjs
 ```
 
@@ -69,10 +70,12 @@ The repository includes `.github/workflows/pages.yml`. It deploys the `portfolio
 
 CV pages and PDFs are served from the portfolio site:
 
-- Online: `cv/it.html`, `cv/en.html`
-- PDF download: `cv/luca-muroni-cv-it.pdf`, `cv/luca-muroni-cv-en.pdf`
+- Profile and language picker: `cv/index.html`
+- Cloud: `cv/cloud-it.html`, `cv/cloud-en.html`
+- Software: `cv/it.html`, `cv/en.html`
+- Software PDF aliases: `cv/luca-muroni-cv-it.pdf`, `cv/luca-muroni-cv-en.pdf`
 
-PDFs are generated automatically on deploy from the HTML CV pages (see `.github/scripts/generate-cv-pdfs.mjs`).
+Profile PDFs follow `luca-muroni-cv-{software,cloud}-{it,en}.pdf`. The build matrix lives in `.github/scripts/cv-variants.mjs`. PDFs are generated automatically on deploy from the HTML CV pages (see `.github/scripts/generate-cv-pdfs.mjs`).
 
 Source Markdown (for editing) remains in the repository root:
 

@@ -1,16 +1,16 @@
 # Luca Muroni
 
-**Software Engineer | R&D, Distributed Systems & System Integration**
+**Software Engineer | R&D, Software Architecture & Systems Integration**
 
-Salsomaggiore Terme, Parma, Italy  
-muroniluca13@gmail.com · +39 340 5777232  
-GitHub: github.com/l-muroni · LinkedIn: linkedin.com/in/luca-muroni-612b9a1a8
+Salsomaggiore Terme, Parma, Italy · [muroniluca13@gmail.com](mailto:muroniluca13@gmail.com) · [+39 340 5777232](tel:+393405777232)
+
+[linkedin.com/in/luca-muroni](https://www.linkedin.com/in/luca-muroni/) · [github.com/l-muroni](https://github.com/l-muroni) · [l-muroni.github.io/l-muroni](https://l-muroni.github.io/l-muroni/)
 
 ---
 
 ## Professional profile
 
-At First Point I design distributed services that connect business applications, phone systems and cloud platforms. I work from requirements through release, coordinate technical decisions and maintain services in production.
+R&D software engineer with a background in computer, electronic and telecommunications engineering. Experience designing distributed services that connect business applications, telephony systems and AI platforms, from the first architectural decisions through to production.
 
 ---
 
@@ -20,30 +20,46 @@ At First Point I design distributed services that connect business applications,
 
 *July 2024 – Present*
 
-- Design microservices and web applications, from PostgreSQL data models in TypeORM to REST APIs and frontend interfaces.
-- Connect VoIP/PBX platforms and external services through webhooks and WebSockets. Use workers with RabbitMQ or NATS JetStream for asynchronous processing.
-- Design speech services that combine transcription, language models and speech synthesis (STT, LLM and TTS).
-- Implement authentication, access controls and input validation. Automate container deployments and diagnose failures using logs and metrics.
+- **Requirements and architecture.** Software and infrastructure design grounded in operational requirements. Design options are assessed for compatibility with existing systems, security and long-term maintainability.
+- **Technical project coordination.** Project planning and technical coordination across competing priorities, dependencies and constraints, alongside hands-on software development and systems integration.
+- **Infrastructure and DevOps.** Responsibility for development, staging and production environments, including release automation, access control and service monitoring to keep systems available.
+- **Applied research and validation.** Prototyping and testing of emerging technologies, including AI, to establish how they perform, where their limits lie and when they are suitable for production.
 
 ### Computer Vision Engineer (Internship) — Techcab S.r.l., Parma, Italy
 
 *January 2021 – July 2021*
 
-- Captured images with a stereoscopic camera and trained EfficientNetB3 classifiers to recognize personal protective equipment.
+Developed real-time personal protective equipment (PPE) recognition for a robotic access-control system. Captured stereoscopic images, prepared and expanded the dataset, and trained separate EfficientNetB3 classifiers for individual items of PPE.
 
 ### Industrial Electrician — ACMI S.p.A., Fornovo di Taro, Italy
 
 *November 2017 – January 2018*
 
-- On-machine wiring, industrial sensor installation, and commissioning support.
-- Support to electricians and technical documentation analysis (320 hours).
+Wired industrial machinery, installed sensors and supported commissioning using electrical documentation.
 
 ### Junior Engineer, Test and Automation — CFT Group, Parma, Italy
 
 *February 2017 – April 2017*
 
-- Bottling-line improvements and software/hardware troubleshooting.
-- Collaboration with engineering and electrical circuit development teams (640 hours).
+Supported bottling-line improvements and diagnosed software and hardware issues alongside the engineering and electrical design teams.
+
+---
+
+## Technical skills
+
+**Architecture and development:** Design of microservices, data models and web applications. TypeScript and JavaScript backends with Node.js and NestJS, PostgreSQL with TypeORM, and frontend development with SolidJS and Vite. Additional languages: Python, Java, C and C++.
+
+**Systems integration:** Integration of business applications, cloud services and VoIP phone systems via REST APIs, WebSockets and webhooks. Asynchronous processing with workers, RabbitMQ and NATS JetStream. Troubleshooting SIP signalling and RTP streams.
+
+**Infrastructure and DevOps:** Operation of containerized services on Ubuntu Server LTS and VMware using Docker Compose and Portainer. Nginx reverse proxies and TLS, release automation with Git and CI/CD pipelines, and operational runbooks.
+
+**Identity and security:** Authentication and authorization with Keycloak, OpenID Connect and OAuth 2.0. Role-based access control (RBAC), service accounts and secrets management with Vault.
+
+**Observability and performance:** Monitoring with Prometheus, Grafana and Alertmanager, and log collection with Fluent Bit and Loki. Load and soak testing with k6 to assess capacity, p95 latency and resource saturation.
+
+**AI and computer vision:** Integration of speech recognition, language models and speech synthesis (STT, LLM and TTS). Evaluation of inference runtimes on CPUs and NVIDIA GPUs, including ONNX Runtime and vLLM. Neural networks and transfer learning with TensorFlow and Keras.
+
+**Current areas of study:** Kubernetes, Terraform, Helm and OpenTelemetry.
 
 ---
 
@@ -51,28 +67,17 @@ At First Point I design distributed services that connect business applications,
 
 ### B.Sc. (L-8) — Computer, Electronic and Telecommunications Engineering
 
-University of Parma — Department of Engineering and Architecture  
 *2018 – 2023*
 
-Thesis: *A system for recognizing worn Personal Protective Equipment*  
+University of Parma — Department of Engineering and Architecture
+Thesis: *A system for recognizing worn Personal Protective Equipment*
 Supervisor: Jacopo Aleotti
 
 ### High school diploma — Automation Technician
 
-I.I.S.S. A. Berenini, Fidenza, Italy  
-*Electronics and Electrical Engineering, Automation track — 2018*
+*2018*
 
----
-
-## Technical skills
-
-**Languages:** TypeScript, JavaScript, Python, Java, C, C++
-
-**Web development:** Node.js, NestJS, SolidJS, Vite, HTML, CSS
-
-**Operations:** Linux, Docker Compose, Nginx, GitHub, Grafana, Loki, Fluent Bit
-
-**Computer vision:** TensorFlow, Keras, image acquisition, transfer learning
+I.I.S.S. A. Berenini, Fidenza, Italy — Electronics and Electrical Engineering, Automation track
 
 ---
 

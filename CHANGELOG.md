@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-- Added bilingual Software Engineering and Cloud Infrastructure CVs, a profile picker and pull request document checks. Existing CV URLs serve the Software profile.
+- Unified the Software Engineering and Cloud profiles into one professional CV in Italian and English. The language picker links to printable A4 PDFs, and previously shared profile URLs continue to work.
 
 ## [0.1.0] - 2026-06-25
 

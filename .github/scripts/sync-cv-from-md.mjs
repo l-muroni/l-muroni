@@ -2,9 +2,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-
 import { variants } from './cv-variants.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
 function escapeHtml(value) {
   return value
@@ -15,12 +15,14 @@ function escapeHtml(value) {
 }
 
 function inlineMd(text) {
-  return escapeHtml(text).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return escapeHtml(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
 function parseMarkdown(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
-  const doc = { name: '', role: '', sections: [] };
+  const doc = { name: '', role: '', contacts: [], sections: [] };
   let i = 0;
 
   while (i < lines.length && !lines[i].startsWith('# ')) i += 1;
@@ -30,6 +32,7 @@ function parseMarkdown(md) {
   while (i < lines.length && !lines[i].startsWith('## ')) {
     const line = lines[i].trim();
     if (line.startsWith('**') && line.endsWith('**')) doc.role = line.slice(2, -2);
+    else if (line && line !== '---') doc.contacts.push(line);
     i += 1;
   }
 
@@ -48,7 +51,7 @@ function parseMarkdown(md) {
       if (line.startsWith('### ')) {
         const heading = line.slice(4).trim();
         const [title, subtitle = ''] = heading.split(' — ');
-        const entry = { type: 'entry', title, subtitle, date: '', lines: [] };
+        const entry = { type: 'entry', title, subtitle, date: '', paragraphs: [], bullets: [] };
         i += 1;
 
         while (i < lines.length && !lines[i].startsWith('### ') && !lines[i].startsWith('## ') && lines[i].trim() !== '---') {
@@ -56,9 +59,9 @@ function parseMarkdown(md) {
           if (inner.startsWith('*') && inner.endsWith('*')) {
             entry.date = inner.slice(1, -1);
           } else if (inner.startsWith('- ')) {
-            entry.lines.push(inner.slice(2));
+            entry.bullets.push(inner.slice(2));
           } else if (inner && !inner.startsWith('|')) {
-            entry.lines.push(inner);
+            entry.paragraphs.push(inner);
           }
           i += 1;
         }
@@ -105,9 +108,6 @@ function parseMarkdown(md) {
 }
 
 function renderEntry(entry) {
-  const bullets = entry.lines.filter((line) => !line.startsWith('Tesi:') && !line.startsWith('Relatore:') && !line.startsWith('Thesis:') && !line.startsWith('Supervisor:'));
-  const meta = entry.lines.filter((line) => line.startsWith('Tesi:') || line.startsWith('Relatore:') || line.startsWith('Thesis:') || line.startsWith('Supervisor:'));
-
   return `
       <div class="cv-entry">
         <div class="cv-entry-header">
@@ -115,8 +115,8 @@ function renderEntry(entry) {
           ${entry.date ? `<time class="cv-entry-date">${escapeHtml(entry.date)}</time>` : ''}
         </div>
         ${entry.subtitle ? `<p class="cv-entry-subtitle">${escapeHtml(entry.subtitle)}</p>` : ''}
-        ${meta.length ? `<p class="cv-profile">${meta.map((line) => inlineMd(line)).join('<br>\n          ')}</p>` : ''}
-        ${bullets.length ? `<ul>${bullets.map((line) => `<li>${inlineMd(line)}</li>`).join('')}</ul>` : ''}
+        ${entry.paragraphs.map(line => `<p class="cv-profile">${inlineMd(line)}</p>`).join('')}
+        ${entry.bullets.length ? `<ul>${entry.bullets.map(line => `<li>${inlineMd(line)}</li>`).join('')}</ul>` : ''}
       </div>`;
 }
 
@@ -134,7 +134,7 @@ function renderSection(section) {
 
   if (section.blocks.every((b) => b.type === 'skill')) {
     return `
-    <section class="cv-section">
+    <section class="cv-section cv-section-skills">
       <h2 class="cv-section-title">${title}</h2>
       <div class="cv-skills">
         ${section.blocks.map((b) => `
@@ -206,11 +206,9 @@ function renderHtml(config, doc) {
           <h1 class="cv-name">${escapeHtml(doc.name)}</h1>
           <p class="cv-role">${escapeHtml(doc.role)}</p>
           <p class="cv-contacts">
-            ${escapeHtml(doc.location)}<br>
-            <a href="mailto:muroniluca13@gmail.com">muroniluca13@gmail.com</a> ·
-            <a href="tel:+393405777232">+39 340 5777232</a><br>
-            GitHub: <a href="https://github.com/l-muroni">github.com/l-muroni</a> ·
-            LinkedIn: <a href="https://www.linkedin.com/in/luca-muroni-612b9a1a8/">linkedin.com/in/luca-muroni-612b9a1a8</a>
+            ${doc.contacts.map(line => escapeHtml(line).replace(
+              /\[([^\]]+)\]\(((?:https:\/\/|mailto:|tel:)[^()\s]+)\)/g, '<a href="$2">$1</a>'
+            )).join('<br>')}
           </p>
         </div>
         <img class="cv-photo" src="../assets/luca-muroni-cv.jpg" alt="${escapeHtml(doc.name)}" width="88" height="88">
@@ -229,9 +227,8 @@ ${bodySections}
 for (const config of variants) {
   const md = await readFile(join(root, config.md), 'utf8');
   const doc = parseMarkdown(md);
-  doc.location = md.split(/\r?\n/)[4].trim();
-  if (!doc.name || !doc.role || !doc.location || doc.sections.length !== 6 || doc.sections.some(section => !section.blocks.length)) throw new Error(`Invalid CV: ${config.md}`);
-  const html = renderHtml(config, doc);
+  if (!doc.name || !doc.role || !doc.contacts.length || doc.sections.length !== 6 || doc.sections.some(section => !section.blocks.length)) throw new Error(`Invalid CV: ${config.md}`);
+  const html = renderHtml(config, doc).replace(/^[ \t]+$/gm, '');
   await writeFile(join(root, "portfolio/cv", config.html), html, 'utf8');
   console.log(`Synced ${config.html} from ${config.md}`);
 }

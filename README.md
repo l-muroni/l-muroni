@@ -108,8 +108,6 @@ Selected areas of professional activity (details available on request):
 
 This repository serves as my professional GitHub profile hub: CV, portfolio, and related assets.
 
-- [Choose a CV by profile, language and format](https://l-muroni.github.io/l-muroni/cv/)
-- [Cloud and Infrastructure (Italian)](cv/luca-muroni-cv-cloud.it.md) · [English](cv/luca-muroni-cv-cloud.en.md)
-- [Software Engineering (Italian)](cv/luca-muroni-cv.it.md)
-- [Software Engineering (English)](cv/luca-muroni-cv.en.md)
+- [Curriculum vitae · HTML and printable PDF](https://l-muroni.github.io/l-muroni/cv/)
+- Markdown sources: [Italian](cv/luca-muroni-cv.it.md) · [English](cv/luca-muroni-cv.en.md)
 - [Portfolio](portfolio/)

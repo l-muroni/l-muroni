@@ -70,12 +70,11 @@ The repository includes `.github/workflows/pages.yml`. It deploys the `portfolio
 
 CV pages and PDFs are served from the portfolio site:
 
-- Profile and language picker: `cv/index.html`
-- Cloud: `cv/cloud-it.html`, `cv/cloud-en.html`
-- Software: `cv/it.html`, `cv/en.html`
-- Software PDF aliases: `cv/luca-muroni-cv-it.pdf`, `cv/luca-muroni-cv-en.pdf`
+- Language selection: `cv/index.html`
+- Online: `cv/it.html`, `cv/en.html`
+- Printable PDF: `cv/luca-muroni-cv-it.pdf`, `cv/luca-muroni-cv-en.pdf`
 
-Profile PDFs follow `luca-muroni-cv-{software,cloud}-{it,en}.pdf`. The build matrix lives in `.github/scripts/cv-variants.mjs`. PDFs are generated automatically on deploy from the HTML CV pages (see `.github/scripts/generate-cv-pdfs.mjs`).
+The two languages share one professional profile. Earlier Software and Cloud PDF URLs serve identical copies in the corresponding language. The former Cloud HTML pages redirect to the unified CV. GitHub Actions regenerates and checks the documents on pull requests and publishes them from `main`.
 
 Source Markdown (for editing) remains in the repository root:
 

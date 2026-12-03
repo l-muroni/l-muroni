@@ -51,7 +51,7 @@ const browser = await chromium.launch({
 });
 
 try {
-  for (const { html, pdf, legacy } of variants) {
+  for (const { html, pdf, pdfAliases } of variants) {
     const page = await browser.newPage();
     await page.setViewportSize({ width: 1200, height: 1600 });
     await page.emulateMedia({ media: 'print' });
@@ -60,9 +60,10 @@ try {
       path: join(cvDir, pdf),
       format: 'A4',
       printBackground: true,
-      margin: { top: '20mm', bottom: '20mm', left: '18mm', right: '18mm' },
+      preferCSSPageSize: true,
+      tagged: true,
     });
-    if (legacy) await copyFile(join(cvDir, pdf), join(cvDir, legacy));
+    for (const alias of pdfAliases) await copyFile(join(cvDir, pdf), join(cvDir, alias));
     await page.close();
     console.log(`Generated ${pdf}`);
   }

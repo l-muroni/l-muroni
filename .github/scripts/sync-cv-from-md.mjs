@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { variants } from './cv-variants.mjs';
+import { variants, SITE_URL } from './cv-variants.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -189,6 +189,21 @@ function renderHtml(config, doc) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(doc.name)} — ${escapeHtml(doc.role)} (${config.lang === 'it' ? 'Italiano' : 'English'})</title>
+  <meta name="description" content="${escapeHtml(config.description)}">
+  <link rel="canonical" href="${SITE_URL}cv/${config.html}">
+  <link rel="alternate" hreflang="${config.lang}" href="${SITE_URL}cv/${config.html}">
+  <link rel="alternate" hreflang="${config.altLang.lang}" href="${SITE_URL}cv/${config.altLang.href}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="${escapeHtml(doc.name)} — ${config.ogTitle}">
+  <meta property="og:description" content="${escapeHtml(config.description)}">
+  <meta property="og:url" content="${SITE_URL}cv/${config.html}">
+  <meta property="og:image" content="${SITE_URL}og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="${config.lang === 'it' ? 'it_IT' : 'en_GB'}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${SITE_URL}og-image.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="cv.css">
 </head>
 <body>

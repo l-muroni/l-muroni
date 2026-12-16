@@ -1,22 +1,24 @@
 # Luca Muroni
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Luca%20Muroni-0a66c2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/luca-muroni-612b9a1a8/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Luca%20Muroni-0a66c2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/luca-muroni/)
 ![Location](https://img.shields.io/badge/Location-Parma%2C%20Italy-555?style=flat-square)
-![Role](https://img.shields.io/badge/Role-Full%20Stack%20Engineer-555?style=flat-square)
+![Role](https://img.shields.io/badge/Role-Software%20Engineer%20%7C%20R%26D-555?style=flat-square)
 
 **Software Engineer | Architecture | DevOps | AI | IoT**
+
+**Portfolio:** [l-muroni.github.io/l-muroni](https://l-muroni.github.io/l-muroni/) · **CV:** [online and PDF](https://l-muroni.github.io/l-muroni/cv/)
 
 ---
 
 ## About
 
-Software engineer with a background in electronics and telecommunications engineering. I design and deliver full stack applications, distributed architectures, and Linux-based deployment environments. I work across development, infrastructure, and technical coordination — from requirements analysis to production delivery.
+Software engineer with a degree in computer, electronic and telecommunications engineering (University of Parma). I design and deliver full stack applications, distributed architectures, and Linux-based deployment environments. I work across development, infrastructure, and technical coordination — from requirements analysis to production delivery.
 
 ---
 
 ## Current role
 
-**Full Stack Software Engineer** — First Point S.p.A., Fidenza  
+**Software Engineer | R&D Full Stack** — First Point S.p.A., Fidenza  
 *July 2024 – Present*
 
 End-to-end ownership of software projects: requirements gathering, technical analysis, full stack development, deployment, infrastructure configuration, and coordination with internal teams and external stakeholders.
@@ -58,7 +60,7 @@ PostgreSQL · TypeORM · RabbitMQ · Socket.io
 
 ### DevOps & infrastructure
 
-Linux · Docker · Docker Compose · Nginx · Git · GitHub · autodeploy
+Linux · Docker · Docker Compose · Nginx · Git · GitHub · Vault · autodeploy
 
 ### Observability
 
@@ -99,7 +101,7 @@ Selected areas of professional activity (details available on request):
 |---|---|
 | Email | [muroniluca13@gmail.com](mailto:muroniluca13@gmail.com) |
 | GitHub | [github.com/l-muroni](https://github.com/l-muroni) |
-| LinkedIn | [linkedin.com/in/luca-muroni-612b9a1a8](https://www.linkedin.com/in/luca-muroni) |
+| LinkedIn | [linkedin.com/in/luca-muroni](https://www.linkedin.com/in/luca-muroni/) |
 | Location | Salsomaggiore Terme, Parma, Italy |
 
 ---

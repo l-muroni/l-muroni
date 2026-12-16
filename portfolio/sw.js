@@ -1,4 +1,4 @@
-const CACHE = 'portfolio-v4';
+const CACHE = 'portfolio-v5';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -10,6 +10,16 @@ self.addEventListener('install', (event) => {
       './favicon.svg',
       './icons/icon-192.png',
       './icons/icon-512.png',
+      // CV always available offline: picker, online pages and PDFs
+      './cv/',
+      './cv/index.html',
+      './cv/picker.css',
+      './cv/cv.css',
+      './cv/it.html',
+      './cv/en.html',
+      './cv/luca-muroni-cv-it.pdf',
+      './cv/luca-muroni-cv-en.pdf',
+      './assets/luca-muroni-cv.jpg',
     ])).then(() => self.skipWaiting())
   );
 });
@@ -38,6 +48,10 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => caches.match(request).then((cached) => {
+        if (cached) return cached;
+        if (request.mode === 'navigate') return caches.match('./index.html');
+        return Response.error();
+      }))
   );
 });
